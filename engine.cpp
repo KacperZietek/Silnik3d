@@ -63,3 +63,24 @@ void Engine::cleanup() {
 void Engine::swapBuffers() {
     SDL_GL_SwapWindow(window);
 }
+
+void Engine::toggleFullscreen() {
+    isFullscreen = !isFullscreen;
+
+    if (isFullscreen) {
+        SDL_SetWindowFullscreen(window, SDL_WINDOW_FULLSCREEN_DESKTOP);
+    }
+    else {
+        SDL_SetWindowFullscreen(window, 0);
+    }
+
+    // Pobieramy nowy rozmiar okna (np. 1920x1080)
+    int w, h;
+    SDL_GetWindowSize(window, &w, &h);
+
+    // Aktualizujemy zmienne w silniku
+    screenWidth = w;
+    screenHeight = h;
+
+    glViewport(0, 0, w, h);
+}

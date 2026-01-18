@@ -15,6 +15,7 @@ private:
     SDL_GLContext glContext = nullptr;
     int screenWidth = 800;
     int screenHeight = 600;
+    bool isFullscreen = false;
 
 public:
     
@@ -30,4 +31,6 @@ public:
 
     int getWidth() const { return screenWidth; }
     int getHeight() const { return screenHeight; }
+
+    void toggleFullscreen();
 };
